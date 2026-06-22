@@ -1,0 +1,32 @@
+{
+    "manifest_version": 3,
+    "name": "AniWatchTV Utility",
+    "version": "1.4",
+    "description": "Configurable assistant to auto-skip intros/outros, disable captions, and handle autoplay.",
+    "permissions": [
+        "scripting",
+        "storage"
+    ],
+    "host_permissions": [
+        "*://*.aniwatchtv.com.ro/*",
+        "*://*.as-cdn21.top/*"
+    ],
+    "background": {
+        "service_worker": "background.js"
+    },
+    "action": {
+        "default_popup": "popup.html"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "*://*.aniwatchtv.com.ro/*",
+                "*://*.as-cdn21.top/*"
+            ],
+            "js": [
+                "content.js"
+            ],
+            "all_frames": true
+        }
+    ]
+}

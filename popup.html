@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <style>
+        body {
+            width: 220px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 12px;
+            margin: 0;
+            background: #1a1a1a;
+            color: #fff;
+        }
+
+        h3 {
+            margin: 0 0 12px 0;
+            font-size: 14px;
+            text-align: center;
+            color: #4CAF50;
+            border-bottom: 1px solid #333;
+            padding-bottom: 6px;
+        }
+
+        .option {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 12px;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 34px;
+            height: 20px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #444;
+            transition: .3s;
+            border-radius: 20px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 14px;
+            width: 14px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .3s;
+            border-radius: 50%;
+        }
+
+        input:checked+.slider {
+            background-color: #4CAF50;
+        }
+
+        input:checked+.slider:before {
+            transform: translateX(14px);
+        }
+
+        #warning {
+            color: #ff4d4d;
+            font-size: 11px;
+            text-align: center;
+            display: none;
+            margin-top: 10px;
+        }
+
+        .disabled {
+            opacity: 0.3;
+            pointer-events: none;
+        }
+    </style>
+</head>
+
+<body>
+    <h3>AniWatchTV Utility</h3>
+
+    <div id="controls">
+        <div class="option">
+            <span>Disable Captions</span>
+            <label class="switch"><input type="checkbox" id="disableCaptions" checked><span
+                    class="slider"></span></label>
+        </div>
+
+        <div class="option">
+            <span>Auto Skip Intro</span>
+            <label class="switch"><input type="checkbox" id="skipIntro" checked><span class="slider"></span></label>
+        </div>
+
+        <div class="option">
+            <span>Auto Skip Outro</span>
+            <label class="switch"><input type="checkbox" id="skipOutro" checked><span class="slider"></span></label>
+        </div>
+
+        <div class="option">
+            <span>Autoplay Next</span>
+            <label class="switch"><input type="checkbox" id="autoPlay" checked><span class="slider"></span></label>
+        </div>
+    </div>
+
+    <div id="warning">Please open aniwatchtv.com.ro to configure settings.</div>
+
+    <script src="popup.js"></script>
+</body>
+
+</html>
